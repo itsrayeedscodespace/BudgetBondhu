@@ -28,3 +28,15 @@ Continue building your app on:
 2. Deploy your chats from the v0 interface
 3. Changes are automatically pushed to this repository
 4. Vercel deploys the latest version from this repository
+
+## Local verification
+
+Use Node 24.22.3 (`.nvmrc`) and npm. `package-lock.json` is the canonical lockfile; the obsolete pnpm lock was removed. `.npmrc` preserves installation of the generated UI library's existing React peer ranges.
+
+```sh
+npm ci --ignore-scripts
+npm audit --audit-level=moderate
+NEXT_TELEMETRY_DISABLED=1 npm run build
+```
+
+CI performs these checks without deployment credentials. The existing Next configuration still skips TypeScript and ESLint checks during builds; a successful build is not a type/lint validation. Dependency monitoring covers npm and Actions.
